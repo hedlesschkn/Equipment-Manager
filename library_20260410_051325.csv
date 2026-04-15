@@ -1,0 +1,272 @@
+item_type,title,creators,first_name,last_name,collection,ean_isbn13,upc_isbn10,description,publisher,publish_date,group,tags,notes,price,length,number_of_discs,number_of_players,age_group,ensemble,aspect_ratio,esrb,rating,review,review_date,status,began,completed,added,copies
+book,"Ultrasonic Proximity",Hc-sr04,Hc-sr04,Hc-sr04,"Automation Lab",,,"Dozuki link:",,,Distance,,,,,,,,,,,,,,,,,2019-08-05,3
+book,Arduino,Uno,Uno,Uno,"Automation Lab",,,"Dozuki link:",,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-05,12
+book,Arduino,Mega,Mega,Mega,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-05,1
+book,Arduino,Espduino,Espduino,Espduino,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-05,4
+book,Arduino,"Teensy LC",Teensy,LC,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-05,1
+book,Arduino,"Teensy 3.2",Teensy,3.2,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-05,1
+book,Arduino,Nano,Nano,Nano,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-05,7
+book,Arduino,"Pro micro",Pro,micro,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-05,3
+book,Arduino,Digispark,Digispark,Digispark,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-05,5
+book,Arduino,"Pro mini",Pro,mini,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-05,1
+book,Arduino,"Teensy 2.0",Teensy,2.0,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-05,1
+book,"Raspberry Pi","1 Model B",1,B,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-05,5
+book,"Raspberry Pi","1 Model B+ V1.2",1,V1.2,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-05,2
+book,"Raspberry Pi","Zero W",Zero,W,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-05,2
+book,"Batteries holder","4 x 18650",4,18650,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"Batteries holder","6 x AA",6,AA,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,2
+book,"Batteries holder",9v,9v,9v,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,2
+book,"Batteries holder","2 x 18650",2,18650,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,4
+book,"Batteries holder","3 x 18650",3,18650,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"Batteries holder","4 x 18650 with wires",4,wires,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,4
+book,"Printer Board",Ramps-FD,Ramps-FD,Ramps-FD,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Printer Board","Ramps v1.4",Ramps,v1.4,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,2
+book,Mbed,"NXP LCP1768",NXP,LCP1768,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-06,1
+book,ESP8266,ESP8266,ESP8266,ESP8266,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-06,1
+book,FPGA,"Parallella Board",Parallella,Board,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-06,1
+book,Temp/Humidity,DHT22,DHT22,DHT22,"Automation Lab",,,,,,Environment,,,,,,,,,,,,,,,,,2019-08-06,1
+book,Temp/Humidity,DHT11,DHT11,DHT11,"Automation Lab",,,,,,Environment,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Rain Moisture",FC-37,FC-37,FC-37,"Automation Lab",,,,,,Environment,,,,,,,,,,,,,,,,,2019-08-06,2
+book,"Soil Moisture","SEN - 13322",SEN,13322,"Automation Lab",,,,,,Environment,,,,,,,,,,,,,,,,,2019-08-06,4
+book,"Conductive Touch - Large","TTP 223",TTP,223,"Automation Lab",,,,,,Human,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"Conductive Touch - Small","TTP 223",TTP,223,"Automation Lab",,,,,,Human,,,,,,,,,,,,,,,,,2019-08-06,10
+book,"Phone/Microcontroller interface",OM13069,OM13069,OM13069,"Automation Lab",,,,,,Interface,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"MP3 Player","DFPlayer Mini",DFPlayer,Mini,"Automation Lab",,,,,,Sound,,,,,,,,,,,,,,,,,2019-08-06,7
+book,Speaker,"stetron NR528",stetron,NR528,"Automation Lab",,,,,,Sound,,,,,,,,,,,,,,,,,2019-08-06,7
+book,"MP3 Player",WTV020M01,WTV020M01,WTV020M01,"Automation Lab",,,,,,Sound,,,,,,,,,,,,,,,,,2019-08-06,1
+book,Speaker,"Samsung 05659KRA 2w 6ohm",Samsung,6ohm,"Automation Lab",,,,,,Sound,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Voice Recording Module",isd1820,isd1820,isd1820,"Automation Lab",,,,,,Sound,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"DMX Shield",DFR0260,DFR0260,DFR0260,"Automation Lab",,,,,,Sound,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"DMX voltage Decoder",YX-103,YX-103,YX-103,"Automation Lab",,,,,,Sound,,,,,,,,,,,,,,,,,2019-08-06,4
+book,"Air Quality","cjcmu 811v1",cjcmu,811v1,"Automation Lab",,,,,,Environment,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Air Quality","Groove 1.3",Groove,1.3,"Automation Lab",,,,,,Environment,,,,,,,,,,,,,,,,,2019-08-06,1
+book,Dust,,,,"Automation Lab",,,,,,Environment,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"DC Gear Motor","12V 1000RPM",12V,1000RPM,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"DC Gear Motor (3x)","N20 DC12V 300RPM",N20,300RPM,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"DC Gear Motor (3x)","N20 6V 30RPM",N20,30RPM,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"DC Gear Motor (3x)","N20 6V 200 rpm",N20,rpm,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Air Quality",,,,"Automation Lab",,,,,,Environment,,,,,,,,,,,,,,,,,2019-08-06,1
+book,Current,"ACS712 AC/DC",ACS712,AC/DC,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,2
+book,"Hall Current",WCS1800,WCS1800,WCS1800,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Prototyping Board",PROTO-2.54,PROTO-2.54,PROTO-2.54,"Automation Lab",,,,,,Interface,,,,,,,,,,,,,,,,,2019-08-06,2
+book,"Solid State Relay",MOSFET4,MOSFET4,MOSFET4,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Solid State Relay","SainSmart SSR",SainSmart,SSR,"Automation Lab",,,,,,Power,,https://www.amazon.com/SainSmart-Channel-Duemilanove-MEGA2560-MEGA1280/dp/B00ZZVQR5Q/ref=asc_df_B00ZZVQR5Q/?tag=hyprod-20&linkCode=df0&hvadid=312128036548&hvpos=1o4&hvnetw=g&hvrand=3771771275075007671&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9002062&hvtargid=pla-569023721511&psc=1,,,,,,,,,,,,,,,2019-08-06,1
+book,"Key Display 8-Bit",TM1638,TM1638,TM1638,"Automation Lab",,,,,,Combo,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"AC Light Dimmer","BTA16 600B",BTA16,600B,"Automation Lab",,,"SKU 5352d452-c6c8-11e6-ab3c-10c37b90f38d",,,Power,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Terminal Adaptor IO Shield","Arduino Nano Shield",Arduino,Shield,"Automation Lab",,,,,,Interface,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"8 Channel Relay",,,,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Expansion Board","Arduino Nano Shield",Arduino,Shield,"Automation Lab",,,,,,Interface,,,,,,,,,,,,,,,,,2019-08-06,3
+book,"I2C I/O expander",PCF8575,PCF8575,PCF8575,"Automation Lab",,,,,,Interface,,,,,,,,,,,,,,,,,2019-08-06,3
+book,"8 Channel Level Shifter",TXB0108,TXB0108,TXB0108,"Automation Lab",,,,,,Interface,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Vernier Shield",474-DEV-12858,474-DEV-12858,474-DEV-12858,"Automation Lab",,,,,,Interface,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Infrared Proximity",E18-D80NK,E18-D80NK,E18-D80NK,"Automation Lab",,,,,,Distance,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"ADC Board",ADS1015,ADS1015,ADS1015,"Automation Lab",,,,,,Interface,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"Infrared proximity",GP2Y0E03,GP2Y0E03,GP2Y0E03,"Automation Lab",,,,,,Distance,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Time of Flight",VL530LX,VL530LX,VL530LX,"Automation Lab",,,,,,Distance,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Time of Flight",VL6180X,VL6180X,VL6180X,"Automation Lab",,,,,,Distance,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Flange Slip Ring","22 AWG",22,AWG,"Automation Lab",,,,,,Interface,,,,,,,,,,,,,,,,,2019-08-06,2
+book,"Infrared Proximity",Gp2y0,Gp2y0,Gp2y0,"Automation Lab",,,,,,Distance,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Sensor Shield V5.0","Pololu GP2Y0D810Z0F",Pololu,GP2Y0D810Z0F,"Automation Lab",,,,,,Interface,,,,,,,,,,,,,,,,,2019-08-06,1
+book,Wheel,"65 mm",65,mm,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,7
+book,"Motor Driver","Easy Driver ROB10267",Easy,ROB10267,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,3
+book,"Motor Driver","Saintsmart l293d sheild",Saintsmart,sheild,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Motor Stepper","Nema 17 - Size 1.345 inch",Nema,inch,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,4
+book,"Motor Stepper","Nema 17 - Size 1.54 inch",Nema,inch,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"Haptoc Motor Controller",DRV2605L,DRV2605L,DRV2605L,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Stepper Motor + Motor Driver","LAFVIN 28BYJ-48",LAFVIN,28BYJ-48,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"Basic LCD Screen",LCD-00256,LCD-00256,LCD-00256,"Automation Lab",,,,,,Display,,,,,,,,,,,,,,,,,2019-08-06,2
+book,"RGB Ring",SKU337828,SKU337828,SKU337828,"Automation Lab",,,,,,Display,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"RGB-Backlight LCD Display",LCD-10862,LCD-10862,LCD-10862,"Automation Lab",,,,,,Display,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Blinkt! Pi Hat",PIM207,PIM207,PIM207,"Automation Lab",,,,,,Display,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"32x8 Pixel Display","WMYCONGCONG MAX7219",WMYCONGCONG,MAX7219,"Automation Lab",,,,,,Display,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"16x2 White on Blue",CFAH1602B-TMI-JT,CFAH1602B-TMI-JT,CFAH1602B-TMI-JT,"Automation Lab",,,,,,Display,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Single Digit Alphanumeric Display",COM-09934,COM-09934,COM-09934,"Automation Lab",,,,,,Display,,,,,,,,,,,,,,,,,2019-08-06,3
+book,"Laser Reciever and Transmitter",,,,"Automation Lab",,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,2
+book,"7-Sef Display (RED)",COM-11405,COM-11405,COM-11405,"Automation Lab",,,,,,Display,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"14-Seg Display",HT16K33,HT16K33,HT16K33,"Automation Lab",,,,,,Display,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Neopixel 8x8",ADA1487,ADA1487,ADA1487,"Automation Lab",,,,,,Display,,,,,,,,,,,,,,,,,2019-08-06,3
+book,"Plastic Gear Motor",677513124334,677513124334,677513124334,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"USB Host Shield",,,,"Automation Lab",,,,,,Interface,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"USB Bus General Interface Module",CH375B,CH375B,CH375B,"Automation Lab",,,,,,Interface,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"PS/2 to USB adapter",,,,"Automation Lab",,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"DC\DC Boost Usb",TPS61030,TPS61030,TPS61030,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"XBee WiFi Module",WRL-12568,WRL-12568,WRL-12568,"Automation Lab",,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"DC to DC Boost converter",CN6009,CN6009,CN6009,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"XBee Shield",WRL-10854,WRL-10854,WRL-10854,"Automation Lab",,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Lipo Charger",TP4056,TP4056,TP4056,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,6
+book,"USB WiFi Dongle",,,,"Automation Lab",,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,2
+book,"AC Light Switch","BTA16 600B",BTA16,600B,"Automation Lab",,,Thyristor,,,Power,,,,,,,,,,,,,,,,,2019-08-06,3
+book,Bluetooth,ZS-040,ZS-040,ZS-040,"Automation Lab",,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"Breadboard Power Supply","Barrel PRT-00114",Barrel,PRT-00114,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,3
+book,"Ethernet Shield",ENC28J60,ENC28J60,ENC28J60,"Automation Lab",,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Breadboard Power Supply","USB PRT-08376",USB,PRT-08376,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,4
+book,Webcam,"Logitech c920",Logitech,c920,"Automation Lab",,,,,,Vision,,,,,,,,,,,,,,,,,2019-08-06,3
+book,"RGB Color",TCS3200,TCS3200,TCS3200,"Automation Lab",,,,,,Vision,,,,,,,,,,,,,,,,,2019-08-06,5
+book,Arducam,X000VGJ8C5,X000VGJ8C5,X000VGJ8C5,"Automation Lab",,,,,,Vision,,,,,,,,,,,,,,,,,2019-08-06,1
+book,Arducam,X000VGJ88J,X000VGJ88J,X000VGJ88J,"Automation Lab",,,,,,Vision,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Raspberry Pi Camera","Rev 1.3",Rev,1.3,"Automation Lab",,,,,,Vision,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Pan Tilt Hat + Servos + Pi Cam",Pimoroni,Pimoroni,Pimoroni,"Automation Lab",,,,,,Vision,,,,,,,,,,,,,,,,,2019-08-06,1
+book,Servo,HS-646WP,HS-646WP,HS-646WP,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,3
+book,Servo,PDI-5521MG-360,PDI-5521MG-360,PDI-5521MG-360,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Mega Servo",HS-805BB,HS-805BB,HS-805BB,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Mirco Servo",SG90,SG90,SG90,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,2
+book,Servo,MG90S,MG90S,MG90S,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,9
+book,"Optical Encoder",H206,H206,H206,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,3
+book,"DC Motor Variety Pack","12 DC motors",12,motors,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"Mini DC Motor","15000 rpm",15000,rpm,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"XBee Transceiver 2.4GHz",XB24-Z7PIT,XB24-Z7PIT,XB24-Z7PIT,"Automation Lab",,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"Gear/Motor Combo kit",Solarbotics,Solarbotics,Solarbotics,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"DC input to USB output",LM2596,LM2596,LM2596,"Automation Lab",,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"16x2 LCD Keypad Shield",,,,"Automation Lab",,,,,,Display,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"DC Motor+Encoder","Chihai Motor DC6Vm N20 1:100",Chihai,1:100,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,3
+book,"Multifunction Expansion Board",B04505,B04505,B04505,"Automation Lab",,,,,,Combo,,,,,,,,,,,,,,,,,2019-08-06,1
+book,Light,MAX44009,MAX44009,MAX44009,"Automation Lab",,,,,,Environment,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"DC Motor+Encoder Kit","Motor, Encoder, Bracket, Screws",Motor,Motor,"Automation Lab",,,"Motor, Encoder, Bracket, Screws",,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,4
+book,Radar,HW-MS03,HW-MS03,HW-MS03,"Automation Lab",,,,,,Human,,,,,,,,,,,,,,,,,2019-08-06,3
+book,Radar,RCWL-0516,RCWL-0516,RCWL-0516,"Automation Lab",,,,,,Human,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"GPS Shield",SIM900A,SIM900A,SIM900A,"Automation Lab",,,,,,Environment,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"GPS Shield","DFRduino LEA-6H",DFRduino,LEA-6H,"Automation Lab",,,,,,Environment,,,,,,,,,,,,,,,,,2019-08-06,1
+book,Pressure,"BOSH PMB280",BOSH,PMB280,"Automation Lab",,,,,,Environment,,,,,,,,,,,,,,,,,2019-08-06,2
+book,"Encoder Knob","360 degree rotary encoder",360,encoder,"Automation Lab",,,,,,Human,,,,,,,,,,,,,,,,,2019-08-06,4
+book,"IMU + Barometer","MPU9250   BMP280",MPU9250,BMP280,"Automation Lab",,,,,,Environment,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Heart Rate",GY-MAX30102,GY-MAX30102,GY-MAX30102,"Automation Lab",,,,,,Human,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Pulse Heart ECG",AD8232,AD8232,AD8232,"Automation Lab",,,,,,Human,,,,,,,,,,,,,,,,,2019-08-06,1
+book,LiDAR,"TFMini TOF Micro LiDAR",TFMini,LiDAR,"Automation Lab",,,,,,Distance,,,,,,,,,,,,,,,,,2019-08-06,1
+book,PIR,SR501,SR501,SR501,"Automation Lab",,,,,,Human,,,,,,,,,,,,,,,,,2019-08-06,3
+book,PIR,SE-01,SE-01,SE-01,"Automation Lab",,,,,,Human,,,,,,,,,,,,,,,,,2019-08-06,2
+book,"Data Shield","Data logging shield v1.0",Data,v1.0,"Automation Lab",,,,,,Interface,,,,,,,,,,,,,,,,,2019-08-06,3
+book,"Laser Reciever","5V Module Relay Switch",5V,Switch,"Automation Lab",,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Raspberry Pi","2 Model B V1.1",2,V1.1,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-06,1
+book,ESP32,ESP32,ESP32,ESP32,"Automation Lab",,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-21,2
+book,"DC Gear Motor",SKU275278,SKU275278,SKU275278,"Automation Lab",,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-21,2
+book,"Gas - Smoke",MQ-2,MQ-2,MQ-2,"Automation Lab",,,"MQ-2:
+Detection concentration: 300-1000ppm(combustible gas).",,,Environment,,,,,,,,,,,,,,,,,2019-08-23,1
+book,"Gas - Ethanol / Alcohol",MQ-3,MQ-3,MQ-3,"Automation Lab",,,"MQ-3:
+Used in motor vehicles and other no drunken drivers homework personnel on-site testing, also used in other places of ethanol vapor detection.",,,Environment,,,,,,,,,,,,,,,,,2019-08-23,1
+book,"Gas - Natural gas / Methane",MQ-4,MQ-4,MQ-4,"Automation Lab",,,"MQ-4:
+
+1, Using high-quality dual-panel design, with power indicator and TTL signal output instructions;
+2, With a DO switch signal (TTL) output and AO analog signal output;
+3, TTL output valid signal is low. (When the output low signal light can be directly connected microcontroller or relay module)
+4, The analog output voltage, the higher the concentration the higher the voltage.
+5, Methane, natural gas has better detection sensitivity.
+6, There are four screw holes for easy positioning;
+7, Product Dimensions: 32 (L) * 20 (W) * 22 (H)
+8, With a long service life and reliable stability
+9, Rapid response and recovery characteristics
+ 
+Electrical properties:
+Input voltage: DC5V power (current): 150mA
+DO output: TTL digital 0 and 1 (0.1 and 5V)
+AO output :0.1-0 .3 V (relatively clean), the highest concentration of voltage around 4V",,,Environment,,,,,,,,,,,,,,,,,2019-08-23,1
+book,"Gas - LPG",MQ-5,MQ-5,MQ-5,"Automation Lab",,,"Suitable for home or industrial on LPG, natural gas, coal gas monitoring devices. Excellent resistance to alcohol, smoke interference.
+
+Module Features:
+1, Using high-quality dual-panel design, with power indicator and TTL signal output instructions;
+2, With a DO switch signal (TTL) output and AO analog signal output;
+3, TTL output valid signal is low. (When the output low signal light can be directly connected microcontroller or relay module)
+4, The analog output voltage, the higher the concentration the higher the voltage.
+5, For gas, natural gas has better detection sensitivity.
+6, There are four screw holes for easy positioning;
+7, Product Dimensions: 32* 20 * 22
+8, With a long service life and reliable stability
+9, Rapid response and recovery characteristics
+ 
+Electrical properties:
+Input voltage: DC5V power (current): 150mA
+DO output: TTL digital 0 and 1 (0.1 and 5V)
+AO output :0.1-0 .3 V (relatively clean), the highest concentration of voltage around 4V",,,Environment,,,,,,,,,,,,,,,,,2019-08-23,1
+book,"Gas - Isobutane / Propane",MQ-6,MQ-6,MQ-6,"Automation Lab",,,"MQ-6:
+
+Suitable for domestic or industrial on LPG (liquefied petroleum gas), butane, propane, LNG (liquefied natural gas) detection devices. Excellent resistance to ethanol vapor, smoke interference.
+
+Module Features:
+1, Using high-quality dual-panel design, with power indicator and TTL signal output instructions;
+2, With a DO switch signal (TTL) output and AO analog signal output;
+3, TTL output valid signal is low. (When the output low signal light can be directly connected microcontroller or relay module)
+4, 0 ~ 5V analog output voltage, the higher the concentration the higher the voltage.
+5, The propane, butane, LPG, LNG has a good detection sensitivity.
+6, There are four screw holes for easy positioning;
+7, Product Dimensions: 32 (L) * 20 (W) * 22 (H)
+8, With a long service life and reliable stability
+9, Rapid response and recovery characteristics
+ 
+Electrical properties:
+Input voltage: DC5V power (current): 150mA
+DO output: TTL digital 0 and 1 (0.1 and 5V)
+AO output :0.1-0 .3 V (relatively clean), the highest concentration of voltage around 4V",,,Environment,,,,,,,,,,,,,,,,,2019-08-23,1
+book,"Gas - Carbon Monoxide",MQ-7,MQ-7,MQ-7,"Automation Lab",,,"MQ-7:
+
+For home, carbon monoxide detection device environment. Suitable for carbon monoxide and gas detection.
+
+Module Features:
+Detection of concentration: 10-1000ppmCO
+Loop voltage Vc: <=10V DC
+Heater voltage Vh: 5.0V ±0.2V  ACorDC(high)
+Load resistance: adjustable.
+Heater  resistance RH: 31ohm ± 3 ohm(room temperature)
+Heater power consumption PH: <=350mW
+
+Standard test conditions:
+Temperature: 20 degree ± 2 degree
+Humidity: 65% ± 5% RH
+Standard test circuit: Vc: 5.0V ± 0.1V; Vh(high):5.0V±0.1V
+                                   Vh(low):1.5V±0.1V
+
+1, The analog output voltage, the higher the concentration the higher the voltage.
+2, The carbon monoxide detection with better sensitivity.
+3, There are four screw holes for easy positioning;
+4, Product Dimensions: 32 (L) * 20 (W) * 22 (H)
+5, With a long service life and reliable stability
+6, Rapid response and recovery characteristics
+ 
+Electrical properties:
+Input voltage: DC5V power (current): 150mA
+DO output: TTL digital 0 and 1 (0.1 and 5V)
+AO output :0.1-0 .3 V (relatively clean), the highest concentration of voltage around 4V",,,Environment,,,,,,,,,,,,,,,,,2019-08-23,1
+book,"Gas - Hydrogen",MQ-8,MQ-8,MQ-8,"Automation Lab",,,"MQ-8:
+
+Suitable for domestic or industrial hydrogen leak on a monitoring device. Are not subject to ethanol vapor, soot, carbon monoxide and other gases interference.",,,Environment,,,,,,,,,,,,,,,,,2019-08-23,1
+book,"Gas - Carbon Monoxide / Flamable",MQ-9,MQ-9,MQ-9,"Automation Lab",,,"MQ-9:
+
+For home or factory gas leak detection device, suitable for carbon monoxide, combustible gas monitoring device.
+
+Can test carbon monoxide: 10 to 1000ppm CO
+Combustible gas range: 100 to 10000ppm
+
+Module Features:
+Loop voltage Vc: <=10V DC
+Heater voltage Vh: 5.0V ±0.2V  ACorDC
+Heater resistance: 31 ohm ± 3 ohm(room temperature).
+Heater power consumption PH: <=900mW
+Standard test conditions:
+Temperature: 20 degree ± 2 degree
+Humidity: 65% ± 5% RH
+Standard test circuit: Vc: 5.0V ± 0.1V
+                                   Vh:5.0V±0.1V
+Warm up time: more than 48 hours.",,,Environment,,,,,,,,,,,,,,,,,2019-08-23,1
+book,"Gas - Ammonia",MQ-135,MQ-135,MQ-135,"Automation Lab",,,"MQ-135:
+
+MQ135 gas sensor is sensitive material used in clean air, low conductivity tin dioxide (SnO2). When the sensor is kept in their environment
+The contaminated gas, the conductivity of the sensor with the air pollution gas concentration increases. Using a simple circuit can be changes in the conductivity
+Of the concentration of the gas is converted to the corresponding output signal.
+MQ135 sensor for ammonia, sulfide, benzene vapor high sensitivity, smoke and other harmful monitor is also very satisfactory. This sensor can detect a
+Measuring a variety of harmful gases, is a low-cost sensors for a variety of applications.
+
+Module Applications:
+For home, environmental harmful gas detection device, suitable for ammonia, aromatic compounds, sulfur, benzene vapor, smoke and other gases harmful gas detection, gas sensors tested concentration range: 10 to 1000ppm.
+
+Module Features:
+Loop voltage Vc: <=24V DC
+Heater voltage Vh: 5.0V ±0.2V  ACorDC
+Load resistance: Adjustable
+Heater resistance: 31 ohm ± 3 ohm(room temperature).
+Heater power consumption PH: <=900mW
+Sensitive body surface resistance Rs:2K ohm - 20K ohm(in 100ppm NH3)
+sensitivity S: Rs(in air)/ Rs(100ppmNH3)>=5
+Standard test conditions:
+Temperature: 20 degree ± 2 degree
+Humidity: 65% ± 5% RH
+Standard test circuit: Vc: 5.0V ± 0.1V
+                                      Vh:5.0V±0.1V
+Warm up time: More than 48 hours.",,,Environment,,,,,,,,,,,,,,,,,2019-08-23,1

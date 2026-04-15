@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold mb-0"><i class="bi bi-speedometer2 me-2 text-primary"></i>Dashboard</h2>
+  <span class="text-muted">{{ now.strftime('%A, %B %d, %Y') }}</span>
+</div>
+
+<!-- ── STAT CARDS ──────────────────────────────────────────────────── -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-2">
+    <div class="card stat-card border-0 shadow-sm h-100">
+      <div class="card-body text-center">
+        <div class="fs-1 fw-bold text-primary">{{ active_loans }}</div>
+        <div class="small text-muted">Active Loans</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-2">
+    <a href="{{ url_for('loans.list_loans', status='overdue') }}" class="text-decoration-none">
+    <div class="card stat-card border-0 shadow-sm h-100 {% if overdue_loans > 0 %}border-danger{% endif %}">
+      <div class="card-body text-center">
+        <div class="fs-1 fw-bold {{ 'text-danger' if overdue_loans > 0 else 'text-success' }}">{{ overdue_loans }}</div>
+        <div class="small text-muted">Overdue</div>
+      </div>
+    </div>
+    </a>
+  </div>
+  <div class="col-6 col-lg-2">
+    <div class="card stat-card border-0 shadow-sm h-100">
+      <div class="card-body text-center">
+        <div class="fs-1 fw-bold text-warning">{{ due_today }}</div>
+        <div class="small text-muted">Due Today</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-2">
+    <a href="{{ url_for('consumables.list_consumables', filter='low') }}" class="text-decoration-none">
+    <div class="card stat-card border-0 shadow-sm h-100">
+      <div class="card-body text-center">
+        <div class="fs-1 fw-bold {{ 'text-danger' if low_stock > 0 else 'text-success' }}">{{ low_stock }}</div>
+        <div class="small text-muted">Low Stock</div>
+      </div>
+    </div>
+    </a>
+  </div>
+  <div class="col-6 col-lg-2">
+    <a href="{{ url_for('maintenance.list_maintenance', filter='due') }}" class="text-decoration-none">
+    <div class="card stat-card border-0 shadow-sm h-100">
+      <div class="card-body text-center">
+        <div class="fs-1 fw-bold {{ 'text-warning' if maintenance_due > 0 else 'text-success' }}">{{ maintenance_due }}</div>
+        <div class="small text-muted">Maint. Due</div>
+      </div>
+    </div>
+    </a>
+  </div>
+  <div class="col-6 col-lg-2">
+    <a href="{{ url_for('tasks.list_tasks') }}" class="text-decoration-none">
+    <div class="card stat-card border-0 shadow-sm h-100">
+      <div class="card-body text-center">
+        <div class="fs-1 fw-bold text-info">{{ tasks_today_done }}/{{ tasks_today_total }}</div>
+        <div class="small text-muted">Tasks Today</div>
+      </div>
+    </div>
+    </a>
+  </div>
+</div>
+
+<div class="row g-4">
+
+  <!-- ── OVERDUE ──────────────────────────────────────────────── -->
+  {% if overdue_list %}
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-danger text-white fw-semibold">
+        <i class="bi bi-exclamation-triangle me-2"></i>Overdue Loans
+      </div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          {% for loan in overdue_list %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <div class="fw-semibold">{{ loan.item.name }}</div>
+              <small class="text-muted">{{ loan.user.name }} · due {{ loan.due_date.strftime('%b %d') }}</small>
+            </div>
+            <div class="d-flex gap-1">
+              <form action="{{ url_for('loans.send_reminder', loan_id=loan.id) }}" method="post">
+                <button class="btn btn-sm btn-outline-warning" title="Send Reminder"><i class="bi bi-bell"></i></button>
+              </form>
+              <form action="{{ url_for('loans.return_loan', loan_id=loan.id) }}" method="post">
+                <button class="btn btn-sm btn-outline-success" title="Mark Returned"><i class="bi bi-check-lg"></i></button>
+              </form>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="card-footer text-end p-2">
+        <a href="{{ url_for('loans.list_loans', status='overdue') }}" class="btn btn-sm btn-outline-danger">View All</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ── DUE SOON ─────────────────────────────────────────────── -->
+  {% if due_soon %}
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-warning text-dark fw-semibold">
+        <i class="bi bi-clock me-2"></i>Due in Next 3 Days
+      </div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          {% for loan in due_soon %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <div class="fw-semibold">{{ loan.item.name }}</div>
+              <small class="text-muted">{{ loan.user.name }} · due {{ loan.due_date.strftime('%b %d') }}</small>
+            </div>
+            <form action="{{ url_for('loans.send_reminder', loan_id=loan.id) }}" method="post">
+              <button class="btn btn-sm btn-outline-warning" title="Send Reminder"><i class="bi bi-bell"></i></button>
+            </form>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ── MAINTENANCE DUE ──────────────────────────────────────── -->
+  {% if maint_due_list %}
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-info text-dark fw-semibold">
+        <i class="bi bi-wrench-adjustable me-2"></i>Maintenance Due
+      </div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          {% for s in maint_due_list %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <div class="fw-semibold">{{ s.title }}</div>
+              <small class="text-muted">{{ s.item.name }} · {% if s.next_due %}{{ s.next_due.strftime('%b %d') }}{% else %}overdue{% endif %}</small>
+            </div>
+            <span class="badge {% if s.is_due %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+              {% if s.is_due %}DUE{% else %}Soon{% endif %}
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="card-footer text-end p-2">
+        <a href="{{ url_for('maintenance.list_maintenance') }}" class="btn btn-sm btn-outline-info">View All</a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ── RECENT LOANS ─────────────────────────────────────────── -->
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white fw-semibold border-bottom">
+        <i class="bi bi-clock-history me-2 text-primary"></i>Recent Loans
+      </div>
+      <div class="card-body p-0">
+        {% if recent_loans %}
+        <ul class="list-group list-group-flush">
+          {% for loan in recent_loans %}
+          <li class="list-group-item d-flex justify-content-between align-items-center py-2">
+            <div>
+              <div class="fw-semibold small">{{ loan.item.name }}</div>
+              <small class="text-muted">{{ loan.user.name }} · {{ loan.loan_date.strftime('%b %d') }}</small>
+            </div>
+            <span class="badge bg-{{ 'success' if loan.return_date else 'primary' }}">
+              {{ 'Returned' if loan.return_date else 'Active' }}
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <div class="text-center text-muted py-4"><i class="bi bi-inbox fs-3 d-block mb-2"></i>No loans yet</div>
+        {% endif %}
+      </div>
+      <div class="card-footer text-end p-2">
+        <a href="{{ url_for('loans.list_loans') }}" class="btn btn-sm btn-outline-primary">All Loans</a>
+        {% if current_user.is_admin() %}
+        <a href="{{ url_for('loans.create') }}" class="btn btn-sm btn-primary ms-2"><i class="bi bi-plus-lg me-1"></i>New Loan</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

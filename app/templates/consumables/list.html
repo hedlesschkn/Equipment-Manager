@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block title %}Consumables{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold mb-0"><i class="bi bi-box2 me-2 text-primary"></i>Consumables</h2>
+  {% if current_user.is_admin() %}
+  <a href="{{ url_for('items.create') }}" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-lg me-1"></i>Add Consumable
+  </a>
+  {% endif %}
+</div>
+
+<!-- Filters -->
+<div class="card border-0 shadow-sm mb-3">
+  <div class="card-body py-2">
+    <form method="get" class="row g-2 align-items-end">
+      <div class="col-md-4">
+        <input type="search" name="q" class="form-control" placeholder="Search…" value="{{ search }}">
+      </div>
+      <div class="col-md-3">
+        <select name="category" class="form-select">
+          <option value="">All Categories</option>
+          {% for cat in categories %}
+          <option value="{{ cat.id }}" {% if cat_id|string == cat.id|string %}selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
+      </div>
+      <div class="col-auto">
+        <a href="{{ url_for('consumables.list_consumables') }}" class="btn btn-outline-secondary">Clear</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link {% if filter_by == 'all' %}active{% endif %}" href="?filter=all">All</a></li>
+  <li class="nav-item"><a class="nav-link {% if filter_by == 'low' %}active{% endif %}" href="?filter=low">Low Stock</a></li>
+</ul>
+
+{% if consumables %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+  {% for item in consumables %}
+  <div class="card border-0 shadow-sm h-100 {% if item.is_low_stock %}border-danger border-2{% endif %}">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-start mb-2">
+        <div>
+          <h6 class="fw-semibold mb-0">{{ item.name }}</h6>
+          <small style="color:{{ item.category.color }}">{{ item.category.name }}</small>
+        </div>
+        {% if item.is_low_stock %}
+        <span class="badge bg-danger"><i class="bi bi-exclamation-triangle me-1"></i>Low</span>
+        {% else %}
+        <span class="badge bg-success">OK</span>
+        {% endif %}
+      </div>
+      {% if item.location %}
+      <small class="text-muted d-block mb-2"><i class="bi bi-geo-alt me-1"></i>{{ item.location }}</small>
+      {% endif %}
+
+      <!-- Stock bar -->
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <span class="small fw-semibold">{{ item.stock_quantity }} {{ item.unit or 'units' }}</span>
+        <small class="text-muted">min: {{ item.min_quantity }}</small>
+      </div>
+      {% if item.min_quantity > 0 %}
+      <div class="progress mb-2" style="height:6px">
+        {% set pct = [[(item.stock_quantity / (item.min_quantity * 2) * 100)|round(0), 0]|max, 100]|min %}
+        <div class="progress-bar bg-{{ 'danger' if item.is_low_stock else 'success' }}" style="width:{{ pct }}%"></div>
+      </div>
+      {% endif %}
+    </div>
+    {% if current_user.is_admin() %}
+    <div class="card-footer bg-white border-0">
+      <div class="d-flex gap-2">
+        <button class="btn btn-sm btn-outline-success flex-grow-1" data-bs-toggle="modal" data-bs-target="#stockModal{{ item.id }}">
+          <i class="bi bi-pencil me-1"></i>Adjust Stock
+        </button>
+        <a href="{{ url_for('items.edit', item_id=item.id) }}" class="btn btn-sm btn-outline-secondary">
+          <i class="bi bi-pencil"></i>
+        </a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Adjust stock modal -->
+  {% if current_user.is_admin() %}
+  <div class="modal fade" id="stockModal{{ item.id }}" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h6 class="modal-title">Adjust: {{ item.name }}</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form action="{{ url_for('consumables.adjust_stock', item_id=item.id) }}" method="post">
+          <div class="modal-body">
+            <p class="small text-muted">Current: <strong>{{ item.stock_quantity }} {{ item.unit or 'units' }}</strong></p>
+            <div class="mb-2">
+              <label class="form-label small">Action</label>
+              <select name="action" class="form-select form-select-sm">
+                <option value="add">Add to stock</option>
+                <option value="subtract">Remove from stock</option>
+                <option value="set">Set exact amount</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label small">Amount</label>
+              <input type="number" name="amount" class="form-control form-control-sm" min="0" step="0.1" value="0">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary btn-sm w-100">Update Stock</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  {% endfor %}
+</div>
+{% else %}
+<div class="text-center text-muted py-5">
+  <i class="bi bi-box2 fs-1 d-block mb-3"></i>
+  <p>No consumables found.</p>
+</div>
+{% endif %}
+{% endblock %}

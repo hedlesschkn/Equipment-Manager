@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}Daily Tasks{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="fw-bold mb-0"><i class="bi bi-check2-square me-2 text-primary"></i>Daily Tasks</h2>
+    <small class="text-muted">{{ today.strftime('%A, %B %d, %Y') }}</small>
+  </div>
+  <div class="d-flex gap-2">
+    {% if current_user.is_admin() %}
+    <a href="{{ url_for('tasks.manage') }}" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-gear me-1"></i>Manage Tasks
+    </a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Progress -->
+{% set total = today_tasks|length %}
+{% set done = completed_ids|length %}
+{% if total > 0 %}
+<div class="card border-0 shadow-sm mb-4">
+  <div class="card-body py-2">
+    <div class="d-flex justify-content-between align-items-center mb-1">
+      <span class="fw-semibold">Today's Progress</span>
+      <span class="fw-bold">{{ done }}/{{ total }}</span>
+    </div>
+    <div class="progress" style="height:12px">
+      <div class="progress-bar bg-success" style="width:{{ (done/total*100)|round(0) }}%"></div>
+    </div>
+    {% if done == total %}
+    <div class="text-success text-center mt-2 fw-semibold"><i class="bi bi-stars me-1"></i>All tasks complete!</div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+{% if today_tasks %}
+{% for area in areas %}
+<h5 class="fw-semibold mt-3 mb-2 text-muted">
+  <i class="bi bi-geo-alt me-1"></i>{{ area }}
+</h5>
+{% for task in today_tasks if (task.area or 'General') == area %}
+<div class="card border-0 shadow-sm mb-2 {% if task.id in completed_ids %}task-done{% endif %}">
+  <div class="card-body py-2 px-3 d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3">
+      {% if task.id in completed_ids %}
+      <i class="bi bi-check-circle-fill text-success fs-4"></i>
+      {% else %}
+      <i class="bi bi-circle text-muted fs-4"></i>
+      {% endif %}
+      <div>
+        <div class="fw-semibold {% if task.id in completed_ids %}text-decoration-line-through text-muted{% endif %}">
+          {{ task.title }}
+        </div>
+        {% if task.description %}
+        <small class="text-muted">{{ task.description }}</small>
+        {% endif %}
+      </div>
+    </div>
+    {% if task.id not in completed_ids %}
+    <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#completeModal{{ task.id }}">
+      <i class="bi bi-check-lg me-1"></i>Done
+    </button>
+    {% else %}
+    <span class="text-success small">Completed</span>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Complete modal -->
+{% if task.id not in completed_ids %}
+<div class="modal fade" id="completeModal{{ task.id }}" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">{{ task.title }}</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form action="{{ url_for('tasks.complete', task_id=task.id) }}" method="post">
+        <div class="modal-body">
+          <label class="form-label small">Notes (optional)</label>
+          <textarea name="notes" class="form-control" rows="2" placeholder="Any observations…"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success w-100"><i class="bi bi-check-lg me-1"></i>Mark Complete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% endfor %}
+{% endfor %}
+
+{% else %}
+<div class="text-center text-muted py-5">
+  <i class="bi bi-calendar-check fs-1 d-block mb-3"></i>
+  <p>No tasks scheduled for today.</p>
+  {% if current_user.is_admin() %}
+  <a href="{{ url_for('tasks.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add Tasks</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

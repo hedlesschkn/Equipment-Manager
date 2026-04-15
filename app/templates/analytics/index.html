@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+{% block title %}Analytics{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4"><i class="bi bi-bar-chart-line me-2 text-primary"></i>Analytics</h2>
+
+<!-- Top stats -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm text-center">
+      <div class="card-body">
+        <div class="fs-1 fw-bold text-primary">{{ total_items }}</div>
+        <div class="small text-muted">Loanable Items</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm text-center">
+      <div class="card-body">
+        <div class="fs-1 fw-bold text-success">{{ total_loans }}</div>
+        <div class="small text-muted">Total Loans</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm text-center">
+      <div class="card-body">
+        <div class="fs-1 fw-bold text-warning">{{ active_loans }}</div>
+        <div class="small text-muted">Active Loans</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="card border-0 shadow-sm text-center">
+      <div class="card-body">
+        <div class="fs-1 fw-bold text-info">{{ total_users }}</div>
+        <div class="small text-muted">Registered Users</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+
+  <!-- Loan activity chart -->
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-graph-up me-2 text-primary"></i>Loan Activity (Last 30 Days)</span>
+        <div class="btn-group btn-group-sm">
+          <button class="btn btn-outline-secondary" onclick="loadChart(30)">30d</button>
+          <button class="btn btn-outline-secondary" onclick="loadChart(60)">60d</button>
+          <button class="btn btn-outline-secondary" onclick="loadChart(90)">90d</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <canvas id="loanChart" height="100"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key metrics -->
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-clipboard-data me-2 text-success"></i>Key Metrics
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Avg Loan Duration</span>
+          <strong>{{ avg_duration }} days</strong>
+        </li>
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Overdue Rate</span>
+          <strong class="{{ 'text-danger' if overdue_rate > 10 else 'text-success' }}">{{ overdue_rate }}%</strong>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Category breakdown -->
+    {% if cat_stats %}
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-pie-chart me-2 text-info"></i>Category Breakdown (90d)
+      </div>
+      <div class="card-body">
+        <canvas id="catChart" height="200"></canvas>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Top Items -->
+  {% if top_items %}
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-trophy me-2 text-warning"></i>Most Borrowed (90 Days)
+      </div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          {% for name, cnt in top_items %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ name }}
+            <span class="badge bg-primary rounded-pill">{{ cnt }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Top Users -->
+  {% if top_users %}
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-person-badge me-2 text-info"></i>Most Active Borrowers (90 Days)
+      </div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          {% for name, cnt in top_users %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ name }}
+            <span class="badge bg-info text-dark rounded-pill">{{ cnt }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let loanChart = null;
+
+async function loadChart(days=30) {
+  const res  = await fetch(`/analytics/data/daily?days=${days}`);
+  const data = await res.json();
+  const labels = data.map(d => d.date);
+  const counts = data.map(d => d.count);
+
+  if (loanChart) loanChart.destroy();
+  const ctx = document.getElementById('loanChart').getContext('2d');
+  loanChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Loans',
+        data: counts,
+        backgroundColor: 'rgba(13,110,253,0.7)',
+        borderRadius: 4,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+  });
+}
+loadChart(30);
+
+{% if cat_stats %}
+const catCtx = document.getElementById('catChart').getContext('2d');
+new Chart(catCtx, {
+  type: 'doughnut',
+  data: {
+    labels: [{% for n,c in cat_stats %}'{{ n }}',{% endfor %}],
+    datasets: [{
+      data: [{% for n,c in cat_stats %}{{ c }},{% endfor %}],
+      backgroundColor: ['#0d6efd','#198754','#fd7e14','#dc3545','#6f42c1','#20c997','#ffc107','#0dcaf0'],
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } }
+  }
+});
+{% endif %}
+</script>
+{% endblock %}

@@ -1,0 +1,584 @@
+{% extends 'base.html' %}
+{% block title %}{{ item.name }}{% endblock %}
+
+{% block head %}
+<style>
+  .qr-img { max-width: 200px; }
+  .doc-section pre { border-radius: .5rem; }
+  .tag-badge { font-size: .75rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{{ url_for('items.list_items') }}">Items</a></li>
+    <li class="breadcrumb-item"><a href="{{ url_for('items.list_items', type=item.item_type) }}">{{ item.item_type|title }}</a></li>
+    <li class="breadcrumb-item active">{{ item.name }}</li>
+  </ol>
+</nav>
+
+<div class="row g-4">
+
+  <!-- ── LEFT: Info ──────────────────────────────────────────── -->
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-start mb-3">
+          <div>
+            <h2 class="fw-bold mb-1">{{ item.name }}</h2>
+            <span class="badge me-1" style="background-color:{{ item.category.color }}">{{ item.category.name }}</span>
+            <span class="badge bg-{{ 'success' if item.status == 'available' else 'warning text-dark' if item.status == 'maintenance' else 'danger' if item.status == 'loaned' else 'secondary' }}">
+              {{ item.status|title }}
+            </span>
+          </div>
+          {% if current_user.is_authenticated and current_user.is_admin() %}
+          <div class="d-flex gap-2">
+            <a href="{{ url_for('items.edit', item_id=item.id) }}" class="btn btn-outline-secondary btn-sm">
+              <i class="bi bi-pencil me-1"></i>Edit
+            </a>
+            <form action="{{ url_for('items.delete', item_id=item.id) }}" method="post"
+                  onsubmit="return confirm('Delete {{ item.name }}? This cannot be undone.')">
+              <button class="btn btn-outline-danger btn-sm"><i class="bi bi-trash me-1"></i>Delete</button>
+            </form>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if item.image_url %}
+        <img src="{{ item.image_url }}" class="img-fluid rounded mb-3" style="max-height:300px;object-fit:contain;" alt="{{ item.name }}">
+        {% endif %}
+
+        {% if item.description %}
+        <p class="text-muted">{{ item.description }}</p>
+        {% endif %}
+
+        <!-- Details table -->
+        <table class="table table-sm table-borderless small">
+          {% if item.location %}
+          <tr><th class="text-muted" style="width:140px">Location</th><td>{{ item.location }}</td></tr>
+          {% endif %}
+          {% if item.item_type == 'loanable' %}
+          <tr><th class="text-muted">Available</th><td>{{ item.quantity_available }} / {{ item.quantity_total }}</td></tr>
+          {% endif %}
+          {% if item.item_type == 'consumable' %}
+          <tr><th class="text-muted">Stock</th><td>{{ item.stock_quantity }} {{ item.unit or 'units' }} <small class="text-muted">(min: {{ item.min_quantity }})</small></td></tr>
+          {% endif %}
+          {% if item.manufacturer %}
+          <tr><th class="text-muted">Manufacturer</th><td>{{ item.manufacturer }}</td></tr>
+          {% endif %}
+          {% if item.model_number %}
+          <tr><th class="text-muted">Model</th><td>{{ item.model_number }}</td></tr>
+          {% endif %}
+          {% if item.serial_number %}
+          <tr><th class="text-muted">Serial</th><td>{{ item.serial_number }}</td></tr>
+          {% endif %}
+          {% if item.external_docs_url %}
+          <tr><th class="text-muted">Datasheet / Docs</th>
+              <td><a href="{{ item.external_docs_url }}" target="_blank" rel="noopener">{{ item.external_docs_url[:60] }}…<i class="bi bi-box-arrow-up-right ms-1"></i></a></td>
+          </tr>
+          {% endif %}
+        </table>
+
+        <!-- Tags -->
+        <div class="mt-3" id="tag-section">
+          <div id="tag-list" class="d-flex flex-wrap gap-1 align-items-center">
+            {% for t in item.tags %}
+            <span class="tag-pill badge rounded-pill bg-secondary bg-opacity-10 text-secondary border" style="font-size:.8rem">
+              <a href="{{ url_for('items.list_items', q=t.tag) }}" class="text-decoration-none text-secondary">{{ t.tag }}</a>
+              {% if current_user.is_authenticated and current_user.is_admin() %}
+              <button class="btn-close btn-close ms-1 tag-remove" data-tag="{{ t.tag }}"
+                style="font-size:.55rem;vertical-align:middle" aria-label="Remove tag"></button>
+              {% endif %}
+            </span>
+            {% endfor %}
+            {% if current_user.is_authenticated and current_user.is_admin() %}
+            <span id="tag-add-wrap" class="d-inline-flex align-items-center">
+              <input type="text" id="tag-input" class="form-control form-control-sm"
+                placeholder="add tag…" style="width:110px;font-size:.8rem"
+                maxlength="64">
+              <button id="tag-add-btn" class="btn btn-sm btn-outline-secondary ms-1" title="Add tag">
+                <i class="bi bi-plus-lg"></i>
+              </button>
+            </span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DOCUMENTATION ─────────────────────────────────────── -->
+    {% if item.documentation %}
+    <div class="card border-0 shadow-sm mb-4 doc-section">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-book me-2 text-primary"></i>Documentation
+      </div>
+      <div class="card-body markdown-content">
+        {{ item.documentation | markdown | safe }}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- ── WIRING DIAGRAM ────────────────────────────────────── -->
+    {% if item.wiring_data %}
+    <div class="card border-0 shadow-sm mb-4" id="wiring-section">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-diagram-2 me-2 text-warning"></i>Wiring Guide
+      </div>
+      <div class="card-body" id="wiring-body">
+        <div id="wiring-platform-tabs" class="mb-3"></div>
+        <div id="wiring-diagram-wrap"></div>
+        <p class="text-muted small mb-0 mt-2" id="wiring-hint">
+          <i class="bi bi-info-circle me-1"></i>Wire colours match the diagram. Always double-check connections before powering on.
+        </p>
+      </div>
+    </div>
+    <script id="wiring-raw" type="application/json">{{ item.wiring_data | safe }}</script>
+    {% endif %}
+
+    <!-- ── CODE EXAMPLES ─────────────────────────────────────── -->
+    {% if item.code_examples %}
+    <div class="card border-0 shadow-sm mb-4 doc-section" id="code-examples-section">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-code-slash me-2 text-success"></i>Code Examples
+      </div>
+      <div class="card-body">
+        {% if '## ' in item.code_examples or '```' in item.code_examples %}
+        {# New-style: has platform sections or fenced blocks — run through markdown so the tab JS can split them #}
+        <div class="code-examples-content markdown-content">
+          {{ item.code_examples | markdown | safe }}
+        </div>
+        {% else %}
+        {# Legacy raw code — just wrap in a highlighted pre/code block #}
+        <div class="code-examples-content">
+          <pre class="language-arduino" style="border-radius:.5rem"><code class="language-arduino">{{ item.code_examples }}</code></pre>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- ── ACTIVE LOANS ──────────────────────────────────────── -->
+    {% if active_loans and current_user.is_authenticated and current_user.is_admin() %}
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-people me-2 text-warning"></i>Currently Loaned To
+      </div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          {% for loan in active_loans %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+              <div class="fw-semibold">{{ loan.user.name }}</div>
+              <small class="text-muted">{{ loan.user.email }} · since {{ loan.loan_date.strftime('%b %d, %Y') }}</small>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              {% if loan.due_date %}
+              <span class="badge {% if loan.is_overdue %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+                due {{ loan.due_date.strftime('%b %d') }}
+              </span>
+              {% endif %}
+              <form action="{{ url_for('loans.return_loan', loan_id=loan.id) }}" method="post">
+                <button class="btn btn-sm btn-success">Return</button>
+              </form>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+
+  <!-- ── RIGHT: QR + Actions ────────────────────────────────── -->
+  <div class="col-lg-4">
+
+    <!-- Loan action -->
+    {% if item.item_type == 'loanable' and current_user.is_authenticated and current_user.is_admin() %}
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-body text-center">
+        {% if item.quantity_available > 0 %}
+        <a href="{{ url_for('loans.create', item_id=item.id) }}" class="btn btn-primary w-100 mb-2">
+          <i class="bi bi-arrow-left-right me-2"></i>Create Loan
+        </a>
+        {% else %}
+        <button class="btn btn-secondary w-100 mb-2" disabled>All Units Loaned Out</button>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- QR Code -->
+    {% if current_user.is_authenticated %}
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-qr-code me-2"></i>QR Code
+      </div>
+      <div class="card-body text-center">
+        {% if item.qr_code_path %}
+        <img src="{{ url_for('static', filename='qrcodes/qr-' + item.slug + '.png') }}" class="img-fluid qr-img rounded mb-3" alt="QR Code">
+        {% else %}
+        <div class="text-muted mb-3"><i class="bi bi-qr-code fs-1"></i><br>Not generated yet</div>
+        {% endif %}
+        {% if current_user.is_admin() %}
+        <div class="d-grid gap-2">
+          <a href="{{ url_for('items.download_qr', item_id=item.id) }}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-download me-1"></i>Download QR
+          </a>
+          <form action="{{ url_for('items.regenerate_qr', item_id=item.id) }}" method="post">
+            <button class="btn btn-outline-secondary btn-sm w-100">
+              <i class="bi bi-arrow-repeat me-1"></i>Regenerate
+            </button>
+          </form>
+        </div>
+        {% endif %}
+        <small class="text-muted d-block mt-2">Scan to view item info & docs</small>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Maintenance (for tools) -->
+    {% if item.item_type == 'tool' and current_user.is_authenticated %}
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-wrench-adjustable me-2"></i>Maintenance
+      </div>
+      <div class="card-body">
+        {% set schedules = item.maintenance_schedules.filter_by(active=True).all() %}
+        {% if schedules %}
+        {% for s in schedules %}
+        <div class="mb-2">
+          <div class="d-flex justify-content-between">
+            <span class="fw-semibold small">{{ s.title }}</span>
+            <span class="badge {% if s.is_due %}bg-danger{% else %}bg-success{% endif %}">
+              {% if s.is_due %}Due{% else %}OK{% endif %}
+            </span>
+          </div>
+          <small class="text-muted">Every {{ s.frequency_days }}d · next: {{ s.next_due.strftime('%b %d') if s.next_due else 'N/A' }}</small>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="text-muted small mb-2">No maintenance schedules.</p>
+        {% endif %}
+        {% if current_user.is_admin() %}
+        <a href="{{ url_for('maintenance.create', item_id=item.id) }}" class="btn btn-sm btn-outline-primary mt-1">
+          <i class="bi bi-plus me-1"></i>Add Schedule
+        </a>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Notes -->
+    {% if item.notes %}
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-sticky me-2"></i>Notes
+      </div>
+      <div class="card-body">
+        <p class="small text-muted mb-0">{{ item.notes }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ═══════════════════════════════════════════════════
+     1.  CODE EXAMPLES → Bootstrap tabs
+  ═══════════════════════════════════════════════════ */
+  (function buildCodeTabs() {
+    var content = document.querySelector('.code-examples-content');
+    if (!content) return;
+    var h2s = Array.from(content.querySelectorAll('h2'));
+    if (!h2s.length) return;
+
+    var sections = h2s.map(function(h2, i) {
+      var label = h2.textContent.trim();
+      var nextH2 = h2s[i+1] || null;
+      var nodes = [];
+      var node = h2.nextSibling;
+      while (node && node !== nextH2) { nodes.push(node.cloneNode(true)); node = node.nextSibling; }
+      return {label: label, nodes: nodes};
+    });
+
+    content.innerHTML = '';
+    var nav = document.createElement('ul');
+    nav.className = 'nav nav-tabs mb-3'; nav.setAttribute('role','tablist');
+    var tc = document.createElement('div'); tc.className = 'tab-content';
+
+    sections.forEach(function(sec, i) {
+      var pid = 'code-panel-'+i;
+      var icon = 'bi-code-slash';
+      if (/arduino/i.test(sec.label)) icon='bi-cpu';
+      else if (/raspberry\s*pi(?!\s*pico)/i.test(sec.label)) icon='bi-diagram-3';
+      else if (/pico|micropython|circuitpython/i.test(sec.label)) icon='bi-braces';
+      else if (/python/i.test(sec.label)) icon='bi-filetype-py';
+      else if (/esp/i.test(sec.label)) icon='bi-wifi';
+      var li=document.createElement('li'); li.className='nav-item'; li.setAttribute('role','presentation');
+      var btn=document.createElement('button');
+      btn.className='nav-link'+(i===0?' active':'');
+      btn.setAttribute('data-bs-toggle','tab'); btn.setAttribute('data-bs-target','#'+pid);
+      btn.setAttribute('type','button'); btn.setAttribute('role','tab');
+      btn.innerHTML='<i class="bi '+icon+' me-1"></i>'+sec.label;
+      li.appendChild(btn); nav.appendChild(li);
+      var panel=document.createElement('div');
+      panel.className='tab-pane fade'+(i===0?' show active':'');
+      panel.id=pid; panel.setAttribute('role','tabpanel');
+      sec.nodes.forEach(function(n){panel.appendChild(n);}); tc.appendChild(panel);
+    });
+    content.appendChild(nav); content.appendChild(tc);
+    if (window.Prism) Prism.highlightAllUnder(content);
+  })();
+
+
+  /* ═══════════════════════════════════════════════════
+     2.  WIRING DIAGRAM renderer
+  ═══════════════════════════════════════════════════ */
+  (function buildWiring() {
+    var raw = document.getElementById('wiring-raw');
+    if (!raw) return;
+    var data;
+    try { data = JSON.parse(raw.textContent); } catch(e) { return; }
+    var platforms = Object.keys(data);
+    if (!platforms.length) return;
+
+    var tabNav  = document.getElementById('wiring-platform-tabs');
+    var diagWrap = document.getElementById('wiring-diagram-wrap');
+
+    // Build platform buttons
+    var btnGroup = document.createElement('div');
+    btnGroup.className = 'btn-group';
+    platforms.forEach(function(p, i) {
+      var btn = document.createElement('button');
+      btn.className = 'btn btn-sm ' + (i===0 ? 'btn-dark' : 'btn-outline-dark');
+      btn.textContent = p;
+      btn.setAttribute('data-platform', p);
+      btn.addEventListener('click', function() {
+        btnGroup.querySelectorAll('button').forEach(function(b){
+          b.className = 'btn btn-sm btn-outline-dark';
+        });
+        btn.className = 'btn btn-sm btn-dark';
+        renderDiagram(data[p], p);
+      });
+      btnGroup.appendChild(btn);
+    });
+    tabNav.appendChild(btnGroup);
+
+    function WIRE_COLOR(c) {
+      // Map semantic color names to real CSS colors
+      var map = {
+        red:'#dc3545', black:'#212529', blue:'#0d6efd', yellow:'#ffc107',
+        green:'#198754', orange:'#fd7e14', white:'#6c757d', purple:'#6f42c1',
+        brown:'#856404', gray:'#6c757d', grey:'#6c757d', pink:'#d63384'
+      };
+      return map[(c||'').toLowerCase()] || c || '#6c757d';
+    }
+
+    function renderDiagram(conns, platform) {
+      diagWrap.innerHTML = '';
+      if (!conns || !conns.length) return;
+
+      var isArduino = /arduino/i.test(platform);
+      var isPico    = /pico/i.test(platform);
+      var isPi      = /raspberry/i.test(platform) && !isPico;
+
+      // Layout constants
+      var ROW_H = 48, PAD = 24, DOT_R = 7, LINE_W = 3;
+      var LEFT_W = 180, MID_W = 160, RIGHT_W = 200;
+      var totalH = conns.length * ROW_H + PAD * 2;
+      var totalW = LEFT_W + MID_W + RIGHT_W;
+
+      var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 '+totalW+' '+totalH);
+      svg.setAttribute('width','100%');
+      svg.style.fontFamily = 'system-ui, sans-serif';
+      svg.style.maxWidth   = '620px';
+
+      // Background panels
+      function rect(x,y,w,h,fill,rx) {
+        var r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+        r.setAttribute('x',x); r.setAttribute('y',y);
+        r.setAttribute('width',w); r.setAttribute('height',h);
+        r.setAttribute('fill',fill); if(rx) r.setAttribute('rx',rx);
+        svg.appendChild(r); return r;
+      }
+      function text(x,y,content,anchor,size,bold,color) {
+        var t=document.createElementNS('http://www.w3.org/2000/svg','text');
+        t.setAttribute('x',x); t.setAttribute('y',y);
+        t.setAttribute('text-anchor',anchor||'middle');
+        t.setAttribute('font-size',(size||13)+'px');
+        t.setAttribute('fill',color||'#212529');
+        if(bold) t.setAttribute('font-weight','bold');
+        t.textContent=content; svg.appendChild(t); return t;
+      }
+      function circle(cx,cy,r,fill,stroke) {
+        var c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+        c.setAttribute('cx',cx); c.setAttribute('cy',cy); c.setAttribute('r',r);
+        c.setAttribute('fill',fill||'#fff');
+        c.setAttribute('stroke',stroke||'#212529'); c.setAttribute('stroke-width','2');
+        svg.appendChild(c); return c;
+      }
+      function line(x1,y1,x2,y2,color,width) {
+        var l=document.createElementNS('http://www.w3.org/2000/svg','line');
+        l.setAttribute('x1',x1);l.setAttribute('y1',y1);
+        l.setAttribute('x2',x2);l.setAttribute('y2',y2);
+        l.setAttribute('stroke',color||'#6c757d');
+        l.setAttribute('stroke-width',width||LINE_W);
+        l.setAttribute('stroke-linecap','round');
+        svg.appendChild(l); return l;
+      }
+      function path(d,color,width) {
+        var p=document.createElementNS('http://www.w3.org/2000/svg','path');
+        p.setAttribute('d',d); p.setAttribute('fill','none');
+        p.setAttribute('stroke',color||'#6c757d');
+        p.setAttribute('stroke-width',width||LINE_W);
+        p.setAttribute('stroke-linecap','round');
+        svg.appendChild(p); return p;
+      }
+
+      // Panel backgrounds
+      rect(0, 0, LEFT_W, totalH, '#f8f9fa', 10);
+      rect(LEFT_W + MID_W, 0, RIGHT_W, totalH, '#e7f1ff', 10);
+
+      // Header labels
+      var compName = document.querySelector('h2.fw-bold')
+                     ? document.querySelector('h2.fw-bold').textContent.trim() : 'Component';
+      text(LEFT_W/2, 20, compName, 'middle', 12, true, '#495057');
+      var boardLabel = isPi ? 'Raspberry Pi' : isPico ? 'Pico' : 'Arduino';
+      text(LEFT_W+MID_W+RIGHT_W/2, 20, boardLabel, 'middle', 12, true, '#1a4fa0');
+
+      // Draw each connection row
+      conns.forEach(function(conn, i) {
+        var y = PAD + i * ROW_H + ROW_H/2;
+        var wc = WIRE_COLOR(conn.color);
+
+        // Left dot (component pin)
+        var lx = LEFT_W - DOT_R - 6;
+        circle(lx, y, DOT_R, wc, wc);
+        text(lx - DOT_R - 6, y+4, conn.from, 'end', 12.5, false, '#343a40');
+
+        // Right dot (board pin)
+        var rx = LEFT_W + MID_W + DOT_R + 6;
+        circle(rx, y, DOT_R, wc, wc);
+        text(rx + DOT_R + 6, y+4, conn.to, 'start', 12.5, false, '#1a4fa0');
+
+        // Wire path (curved through middle)
+        var x1 = lx + DOT_R, x2 = rx - DOT_R, mx = LEFT_W + MID_W/2;
+        path('M'+x1+','+y+' C'+mx+','+y+' '+mx+','+y+' '+x2+','+y, wc, LINE_W);
+
+        // Optional note label
+        if (conn.note) {
+          var noteEl = document.createElementNS('http://www.w3.org/2000/svg','text');
+          noteEl.setAttribute('x', mx); noteEl.setAttribute('y', y - 5);
+          noteEl.setAttribute('text-anchor','middle'); noteEl.setAttribute('font-size','10px');
+          noteEl.setAttribute('fill','#6c757d'); noteEl.textContent = conn.note;
+          svg.appendChild(noteEl);
+        }
+      });
+
+      // Legend strip
+      var legendY = totalH - 4;
+      var legendColors = ['red','black','blue','yellow','green','orange'];
+      var legendLabels = ['power','ground','data/signal','clock','other','PWM'];
+      var lxStart = 8;
+      legendColors.forEach(function(c,i) {
+        var lx2 = lxStart + i * 90;
+        if (lx2 + 80 > totalW) return;
+        circle(lx2+6, legendY, 4, WIRE_COLOR(c), WIRE_COLOR(c));
+        var t2=document.createElementNS('http://www.w3.org/2000/svg','text');
+        t2.setAttribute('x',lx2+14); t2.setAttribute('y',legendY+4);
+        t2.setAttribute('font-size','9px'); t2.setAttribute('fill','#6c757d');
+        t2.textContent=legendLabels[i]; svg.appendChild(t2);
+      });
+
+      diagWrap.appendChild(svg);
+
+      // Connection table below diagram
+      var table = document.createElement('table');
+      table.className = 'table table-sm table-borderless mt-3 small';
+      table.innerHTML = '<thead><tr><th style="color:#495057">'+compName+' pin</th>'
+        + '<th style="width:24px"></th>'
+        + '<th style="color:#1a4fa0">'+boardLabel+' pin</th>'
+        + '<th class="text-muted">Notes</th></tr></thead>';
+      var tbody = document.createElement('tbody');
+      conns.forEach(function(conn) {
+        var wc = WIRE_COLOR(conn.color);
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td><span class="fw-semibold">'+conn.from+'</span></td>'
+          +'<td><svg width="20" height="12"><line x1="0" y1="6" x2="20" y2="6" stroke="'+wc+'" stroke-width="3" stroke-linecap="round"/></svg></td>'
+          +'<td><span style="color:#1a4fa0;font-weight:500">'+conn.to+'</span></td>'
+          +'<td class="text-muted">'+(conn.note||'')+'</td>';
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      diagWrap.appendChild(table);
+    }
+
+    // Render first platform by default
+    renderDiagram(data[platforms[0]], platforms[0]);
+  })();
+
+
+  /* ═══════════════════════════════════════════════════
+     3.  INLINE TAG MANAGEMENT  (admin)
+  ═══════════════════════════════════════════════════ */
+  (function initTags() {
+    var itemId   = {{ item.id }};
+    var addBtn   = document.getElementById('tag-add-btn');
+    var input    = document.getElementById('tag-input');
+    var tagList  = document.getElementById('tag-list');
+    if (!addBtn || !input || !tagList) return;
+
+    function addTagPill(tag) {
+      var span = document.createElement('span');
+      span.className = 'tag-pill badge rounded-pill bg-secondary bg-opacity-10 text-secondary border';
+      span.style.fontSize = '.8rem';
+      span.innerHTML = '<a href="/items/?q='+encodeURIComponent(tag)+'" class="text-decoration-none text-secondary">'+tag+'</a>'
+        + ' <button class="btn-close ms-1 tag-remove" data-tag="'+tag+'" style="font-size:.55rem;vertical-align:middle" aria-label="Remove tag"></button>';
+      tagList.insertBefore(span, document.getElementById('tag-add-wrap'));
+      span.querySelector('.tag-remove').addEventListener('click', removeTag);
+    }
+
+    function removeTag(e) {
+      var tag  = this.getAttribute('data-tag');
+      var pill = this.closest('.tag-pill');
+      fetch('/items/'+itemId+'/tags/'+encodeURIComponent(tag), {method:'DELETE',
+        headers:{'X-CSRFToken': getCookie('csrftoken')||''}})
+        .then(function(r){if(r.ok)pill.remove();});
+    }
+
+    document.querySelectorAll('.tag-remove').forEach(function(btn){
+      btn.addEventListener('click', removeTag);
+    });
+
+    function doAdd() {
+      var tag = input.value.trim().toLowerCase().replace(/[^a-z0-9\-\. ]/g,'').slice(0,64);
+      if (!tag) return;
+      fetch('/items/'+itemId+'/tags', {method:'POST',
+        headers:{'Content-Type':'application/json','X-CSRFToken':getCookie('csrftoken')||''},
+        body:JSON.stringify({tag:tag})})
+        .then(function(r){return r.json();})
+        .then(function(d){
+          if (!d.error) { addTagPill(d.tag); input.value=''; }
+        });
+    }
+
+    addBtn.addEventListener('click', doAdd);
+    input.addEventListener('keydown', function(e){ if(e.key==='Enter'){e.preventDefault();doAdd();} });
+  })();
+
+  function getCookie(name) {
+    var m = document.cookie.match('(^|;)\\s*'+name+'\\s*=\\s*([^;]+)');
+    return m ? m.pop() : '';
+  }
+});
+</script>
+{% endblock %}

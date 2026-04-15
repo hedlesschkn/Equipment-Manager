@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Manage Tasks{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold mb-0"><i class="bi bi-gear me-2 text-primary"></i>Manage Tasks</h2>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('tasks.list_tasks') }}" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-arrow-left me-1"></i>Task Board
+    </a>
+    <a href="{{ url_for('tasks.create') }}" class="btn btn-primary btn-sm">
+      <i class="bi bi-plus-lg me-1"></i>Add Task
+    </a>
+  </div>
+</div>
+
+{% if tasks %}
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-0">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr><th>Title</th><th>Area</th><th>Frequency</th><th>Active</th><th class="text-end">Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for task in tasks %}
+        <tr>
+          <td>
+            <div class="fw-semibold">{{ task.title }}</div>
+            {% if task.description %}
+            <small class="text-muted">{{ task.description[:60] }}</small>
+            {% endif %}
+          </td>
+          <td>{{ task.area or '—' }}</td>
+          <td>
+            <span class="badge bg-{{ 'primary' if task.frequency == 'daily' else 'success' if task.frequency == 'weekly' else 'info text-dark' }}">
+              {{ task.frequency|title }}
+              {% if task.frequency == 'weekly' and task.day_of_week is not none %}
+              ({{ weekdays[task.day_of_week] }})
+              {% elif task.frequency == 'monthly' and task.day_of_month %}
+              (Day {{ task.day_of_month }})
+              {% endif %}
+            </span>
+          </td>
+          <td><span class="badge bg-{{ 'success' if task.active else 'secondary' }}">{{ 'Yes' if task.active else 'No' }}</span></td>
+          <td class="text-end">
+            <div class="d-flex gap-1 justify-content-end">
+              <a href="{{ url_for('tasks.edit', task_id=task.id) }}" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <form action="{{ url_for('tasks.delete', task_id=task.id) }}" method="post"
+                    onsubmit="return confirm('Delete this task?')">
+                <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="text-center text-muted py-5">
+  <i class="bi bi-list-check fs-1 d-block mb-3"></i>
+  <p>No tasks yet.</p>
+  <a href="{{ url_for('tasks.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Create First Task</a>
+</div>
+{% endif %}
+{% endblock %}

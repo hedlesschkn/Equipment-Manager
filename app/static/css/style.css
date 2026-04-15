@@ -1,0 +1,176 @@
+/* ─────────────────────────────────────────────
+   Equipment Manager — Custom Styles
+   ───────────────────────────────────────────── */
+
+:root {
+  --sidebar-w: 0px;
+  --transition: .18s ease;
+}
+
+/* ── Layout ──────────────────────────────────── */
+body {
+  background: #f4f6fb;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+main.container-fluid {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ── Cards ───────────────────────────────────── */
+.card {
+  transition: box-shadow var(--transition);
+}
+.card:hover {
+  box-shadow: 0 4px 18px rgba(0,0,0,.10) !important;
+}
+
+.stat-card {
+  cursor: default;
+  border-radius: .75rem !important;
+}
+.stat-card .card-body {
+  padding: 1.2rem .75rem;
+}
+
+.item-card {
+  border-radius: .75rem !important;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.item-card:hover {
+  transform: translateY(-2px);
+}
+
+/* ── Navbar ──────────────────────────────────── */
+.navbar .nav-link {
+  border-radius: .35rem;
+  padding: .35rem .7rem;
+  transition: background var(--transition);
+}
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  background: rgba(255,255,255,.15);
+}
+.navbar .nav-link.active {
+  font-weight: 600;
+}
+
+/* ── Badges ──────────────────────────────────── */
+.badge {
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+/* ── Tables ──────────────────────────────────── */
+.table th {
+  font-weight: 600;
+  font-size: .82rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #6c757d;
+}
+.table td, .table th {
+  vertical-align: middle;
+}
+
+/* ── Progress bars ───────────────────────────── */
+.progress {
+  border-radius: 50px;
+}
+
+/* ── Task done style ─────────────────────────── */
+.task-done .card-body {
+  opacity: .65;
+}
+.task-done {
+  background: #f8f9fa !important;
+}
+
+/* ── Code / docs ─────────────────────────────── */
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+  margin-top: 1.2em;
+  margin-bottom: .4em;
+}
+.markdown-content pre {
+  background: #1e1e2e;
+  border-radius: .5rem;
+  padding: 1rem;
+  overflow-x: auto;
+}
+.markdown-content code:not(pre code) {
+  background: #e9ecef;
+  padding: .1em .3em;
+  border-radius: .25em;
+  font-size: .9em;
+}
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+.markdown-content th, .markdown-content td {
+  border: 1px solid #dee2e6;
+  padding: .5em .75em;
+}
+.markdown-content th {
+  background: #f8f9fa;
+}
+
+/* ── QR code ─────────────────────────────────── */
+.qr-img {
+  border: 4px solid #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,.12);
+  border-radius: .5rem;
+}
+
+/* ── Scrollbar ───────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ced4da; border-radius: 3px; }
+
+/* ── Login page ──────────────────────────────── */
+.login-card {
+  background: white;
+}
+
+/* ── Breadcrumb ──────────────────────────────── */
+.breadcrumb {
+  font-size: .875rem;
+}
+
+/* ── Responsive tweaks ───────────────────────── */
+@media (max-width: 576px) {
+  main.container-fluid {
+    padding-left: .75rem !important;
+    padding-right: .75rem !important;
+  }
+  .stat-card .fs-1 {
+    font-size: 1.8rem !important;
+  }
+}
+
+/* ── Overdue row highlight ───────────────────── */
+.table-danger td { color: #842029; }
+
+/* ── Alert styling ───────────────────────────── */
+.alert {
+  border-radius: .75rem;
+  border: none;
+}
+
+/* ── Form focus ──────────────────────────────── */
+.form-control:focus, .form-select:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 .2rem rgba(13,110,253,.15);
+}
+
+/* ── Nav pills ───────────────────────────────── */
+.nav-pills .nav-link {
+  color: #6c757d;
+}
+.nav-pills .nav-link.active {
+  background-color: #0d6efd;
+}

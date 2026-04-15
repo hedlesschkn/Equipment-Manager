@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Edit' if sched else 'New' }} Maintenance Schedule{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold mb-0">
+    <i class="bi bi-wrench-adjustable me-2 text-primary"></i>
+    {{ 'Edit' if sched else 'New' }} Maintenance Schedule
+  </h2>
+  <a href="{{ url_for('maintenance.list_maintenance') }}" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-arrow-left me-1"></i>Back
+  </a>
+</div>
+
+<div class="card border-0 shadow-sm" style="max-width:560px">
+  <div class="card-body">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Tool / Equipment <span class="text-danger">*</span></label>
+        <select name="item_id" class="form-select" required>
+          <option value="">— Select —</option>
+          {% for tool in tools %}
+          <option value="{{ tool.id }}"
+            {% if sched and sched.item_id == tool.id %}selected
+            {% elif preselect|string == tool.id|string %}selected{% endif %}>
+            {{ tool.name }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Task Title <span class="text-danger">*</span></label>
+        <input type="text" name="title" class="form-control" required
+               value="{{ sched.title if sched else '' }}" placeholder="e.g. Clean lens, Oil rails…">
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Description</label>
+        <textarea name="description" class="form-control" rows="3"
+                  placeholder="Step-by-step instructions for this maintenance task…">{{ sched.description if sched else '' }}</textarea>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Frequency (days)</label>
+          <input type="number" name="frequency_days" class="form-control" min="1" value="{{ sched.frequency_days if sched else 30 }}">
+          <div class="form-text">e.g. 7 = weekly, 30 = monthly</div>
+        </div>
+        {% if sched %}
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Next Due Date</label>
+          <input type="date" name="next_due" class="form-control"
+                 value="{{ sched.next_due.strftime('%Y-%m-%d') if sched.next_due else '' }}">
+        </div>
+        {% endif %}
+      </div>
+      <hr>
+      <div class="d-flex gap-2 justify-content-end">
+        <a href="{{ url_for('maintenance.list_maintenance') }}" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-check-lg me-1"></i>Save Schedule
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} Item{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold mb-0">
+    <i class="bi bi-{{ 'plus-circle' if action == 'Create' else 'pencil' }} me-2 text-primary"></i>
+    {{ action }} Item
+  </h2>
+  <a href="{{ url_for('items.list_items') }}" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-arrow-left me-1"></i>Back
+  </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <form method="post" enctype="multipart/form-data">
+
+      <!-- Type detection from category -->
+      <input type="hidden" name="item_type" id="item_type_hidden" value="{{ item.item_type if item else '' }}">
+
+      <div class="row g-3">
+
+        <!-- Basic Info -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Name <span class="text-danger">*</span></label>
+          <input type="text" name="name" class="form-control" required
+                 value="{{ item.name if item else '' }}" placeholder="e.g. Arduino Uno Rev3">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+          <select name="category_id" id="category_select" class="form-select" required onchange="updateType(this)">
+            <option value="">— Select —</option>
+            {% for cat in categories %}
+            <option value="{{ cat.id }}" data-type="{{ cat.item_type }}"
+                    {% if item and item.category_id == cat.id %}selected{% endif %}>
+              {{ cat.name }} ({{ cat.item_type }})
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-12">
+          <label class="form-label fw-semibold">Description</label>
+          <textarea name="description" class="form-control" rows="2" placeholder="Short description…">{{ item.description if item else '' }}</textarea>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Location</label>
+          <input type="text" name="location" class="form-control" value="{{ item.location if item else '' }}" placeholder="Shelf A3, Cabinet 2…">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label fw-semibold">Status</label>
+          <select name="status" class="form-select">
+            {% for s in ['available', 'maintenance', 'retired'] %}
+            <option value="{{ s }}" {% if item and item.status == s %}selected{% elif not item and s == 'available' %}selected{% endif %}>{{ s|title }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label fw-semibold">Lab / Collection</label>
+          <select name="collection_id" class="form-select">
+            <option value="">— Unassigned —</option>
+            {% for col in collections %}
+            <option value="{{ col.id }}" {% if item and item.collection_id == col.id %}selected{% endif %}>{{ col.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label fw-semibold">Tags <small class="text-muted">(comma separated)</small></label>
+          <input type="text" name="tags" class="form-control" value="{{ current_tags if current_tags else '' }}" placeholder="arduino, sensor, i2c">
+        </div>
+
+        <!-- Image -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Image</label>
+          <input type="file" name="image" class="form-control" accept="image/*">
+          {% if item and item.image_url %}
+          <small class="text-muted">Current: <img src="{{ item.image_url }}" height="30" class="ms-1 rounded"> (upload to replace)</small>
+          {% endif %}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">External Docs URL</label>
+          <input type="url" name="external_docs_url" class="form-control" value="{{ item.external_docs_url if item else '' }}" placeholder="https://…">
+        </div>
+
+        <!-- ── LOANABLE fields ───────────────────────────────── -->
+        <div id="loanable_fields" class="col-12" style="display:none">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Total Quantity</label>
+              <input type="number" name="quantity_total" class="form-control" min="1" value="{{ item.quantity_total if item else 1 }}">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Available Quantity</label>
+              <input type="number" name="quantity_available" class="form-control" min="0" value="{{ item.quantity_available if item else 1 }}">
+            </div>
+          </div>
+        </div>
+
+        <!-- ── CONSUMABLE fields ─────────────────────────────── -->
+        <div id="consumable_fields" class="col-12" style="display:none">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Current Stock</label>
+              <input type="number" name="stock_quantity" class="form-control" step="0.1" min="0" value="{{ item.stock_quantity if item else 0 }}">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Min Stock (alert)</label>
+              <input type="number" name="min_quantity" class="form-control" step="0.1" min="0" value="{{ item.min_quantity if item else 0 }}">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Unit</label>
+              <input type="text" name="unit" class="form-control" value="{{ item.unit if item else '' }}" placeholder="rolls, spools, pcs…">
+            </div>
+          </div>
+        </div>
+
+        <!-- ── TOOL fields ───────────────────────────────────── -->
+        <div id="tool_fields" class="col-12" style="display:none">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Manufacturer</label>
+              <input type="text" name="manufacturer" class="form-control" value="{{ item.manufacturer if item else '' }}">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Model Number</label>
+              <input type="text" name="model_number" class="form-control" value="{{ item.model_number if item else '' }}">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Serial Number</label>
+              <input type="text" name="serial_number" class="form-control" value="{{ item.serial_number if item else '' }}">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label fw-semibold">Purchase Date</label>
+              <input type="date" name="purchase_date" class="form-control" value="{{ item.purchase_date.isoformat() if item and item.purchase_date else '' }}">
+            </div>
+          </div>
+        </div>
+
+        <!-- Documentation (markdown) -->
+        <div class="col-12">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-book me-1"></i>Documentation
+            <small class="text-muted ms-1">Markdown supported. Explain what this item is, how to use it, pinouts, specs, etc.</small>
+          </label>
+          <textarea name="documentation" class="form-control font-monospace" rows="8"
+                    placeholder="## Getting Started&#10;&#10;This sensor measures ...">{{ item.documentation if item else '' }}</textarea>
+        </div>
+
+        <!-- Code examples -->
+        <div class="col-12">
+          <label class="form-label fw-semibold">
+            <i class="bi bi-code-slash me-1"></i>Code Examples
+            <small class="text-muted ms-1">Paste example code (Arduino, Python, etc.)</small>
+          </label>
+          <textarea name="code_examples" class="form-control font-monospace" rows="10"
+                    placeholder="# Python example&#10;import smbus2&#10;...">{{ item.code_examples if item else '' }}</textarea>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label fw-semibold">Notes <small class="text-muted">(internal — not shown publicly)</small></label>
+          <textarea name="notes" class="form-control" rows="2">{{ item.notes if item else '' }}</textarea>
+        </div>
+
+      </div>
+
+      <hr>
+      <div class="d-flex gap-2 justify-content-end">
+        <a href="{{ url_for('items.list_items') }}" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-{{ 'plus-lg' if action == 'Create' else 'check-lg' }} me-1"></i>{{ action }} Item
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function updateType(select) {
+  const opt = select.options[select.selectedIndex];
+  const type = opt ? opt.dataset.type : '';
+  document.getElementById('item_type_hidden').value = type;
+  document.getElementById('loanable_fields').style.display  = type === 'loanable'  ? '' : 'none';
+  document.getElementById('consumable_fields').style.display = type === 'consumable' ? '' : 'none';
+  document.getElementById('tool_fields').style.display       = type === 'tool'       ? '' : 'none';
+}
+// Init on load
+window.addEventListener('DOMContentLoaded', () => {
+  const sel = document.getElementById('category_select');
+  if (sel) updateType(sel);
+});
+</script>
+{% endblock %}

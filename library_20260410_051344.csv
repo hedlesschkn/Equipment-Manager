@@ -1,0 +1,40 @@
+item_type,title,creators,first_name,last_name,collection,ean_isbn13,upc_isbn10,description,publisher,publish_date,group,tags,notes,price,length,number_of_discs,number_of_players,age_group,ensemble,aspect_ratio,esrb,rating,review,review_date,status,began,completed,added,copies
+book,Mbed,"NXP Application Board + LCP1768 kit",NXP,kit,ItemsNotFound,,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-06,1
+book,Mbed,"NXP LPC1347F",NXP,LPC1347F,ItemsNotFound,,,,,,Microcontroller,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Solar Panel",Small,Small,Small,ItemsNotFound,,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Solar Panel",Medium,Medium,Medium,ItemsNotFound,,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,4
+book,"Solar Panel",Large,Large,Large,ItemsNotFound,,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Solar Panel",Charger,Charger,Charger,ItemsNotFound,,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"Piezo speaker",CET12a3.5,CET12a3.5,CET12a3.5,ItemsNotFound,,,,,,Sound,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"2 Channel Relay",sku216005,sku216005,sku216005,ItemsNotFound,,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"NRF chip",24L01,24L01,24L01,ItemsNotFound,,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,3
+book,"RS232 Shield","SHD RS232v2",SHD,RS232v2,ItemsNotFound,,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,2
+book,"RF TX/RX pair 315MHz","mx-rm-5v 315mhz",mx-rm-5v,315mhz,ItemsNotFound,,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"Motor Driver",,,,ItemsNotFound,,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Laser Module",,,,ItemsNotFound,,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"XBee Breakout",BOB-08276,BOB-08276,BOB-08276,ItemsNotFound,,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,4
+book,"XBee Explorer Dongle",WRL-11697,WRL-11697,WRL-11697,ItemsNotFound,,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,2
+book,"XBee Bluetooth",RN42-XV,RN42-XV,RN42-XV,ItemsNotFound,,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,1
+book,Bluetooth,elet114a,elet114a,elet114a,ItemsNotFound,,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"RF Transceiver 2.4GHz",NRF24L01,NRF24L01,NRF24L01,ItemsNotFound,,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,2
+book,"IR Transmitter 38KHz","ID: 76464",ID:,76464,ItemsNotFound,,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"IR Receiver",KY-022,KY-022,KY-022,ItemsNotFound,,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Big Servo",DS3218MG,DS3218MG,DS3218MG,ItemsNotFound,,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,1
+book,Servo,MG995,MG995,MG995,ItemsNotFound,,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Magnetic Sensor Module",KY-003,KY-003,KY-003,ItemsNotFound,,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"Speed Measuring Sensor Counter Motor",Motor,Motor,Motor,ItemsNotFound,,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,10
+book,Light,OPT3001,OPT3001,OPT3001,ItemsNotFound,,,I2C,,,Environment,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"DC Motor",,,,ItemsNotFound,,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,5
+book,"DC Motor+Encoder",JGA25-370,JGA25-370,JGA25-370,ItemsNotFound,,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Batteries holder","1 x 18650",1,18650,ItemsNotFound,,,,,,Power,,,,,,,,,,,,,,,,,2019-08-06,9
+book,"Real Time Clock","DONOP DS3231 AT24C32",DONOP,AT24C32,ItemsNotFound,,,,,,Communication,,,,,,,,,,,,,,,,,2019-08-06,1
+book,"Motor Driver",L298N,L298N,L298N,ItemsNotFound,,,,,,Actuation,,,,,,,,,,,,,,,,,2019-08-06,2
+book,"Baby Stepper Motors",,,,ItemsNotFound,,,,,,Actuation,,,,,,,,,,,,,,,,,2019-10-03,4
+book,"DC Gear Motor","12V 1000RPM",12V,1000RPM,ItemsNotFound,,,,,,Actuation,,,,,,,,,,,,,,,,,2019-10-03,3
+book,"DC Gear Motor",SKU275278,SKU275278,SKU275278,ItemsNotFound,,,,,,Actuation,,,,,,,,,,,,,,,,,2019-10-03,4
+book,"Mini DC Motor","15000 rpm",15000,rpm,ItemsNotFound,,,,,,Actuation,,,,,,,,,,,,,,,,,2019-10-03,5
+book,"Mirco Servo",SG90,SG90,SG90,ItemsNotFound,,,,,,Actuation,,,,,,,,,,,,,,,,,2019-10-03,1
+book,"Encoder Knob","360 degree rotary encoder",360,encoder,ItemsNotFound,,,,,,Human,,,,,,,,,,,,,,,,,2019-10-03,1
+book,"Batteries holder",9v,9v,9v,ItemsNotFound,,,,,,Power,,,,,,,,,,,,,,,,,2019-10-03,1
+book,"Batteries holder","2 x 18650",2,18650,ItemsNotFound,,,,,,Power,,,,,,,,,,,,,,,,,2019-10-03,2
+book,"Batteries holder","4 x 18650 with wires",4,wires,ItemsNotFound,,,,,,Power,,,,,,,,,,,,,,,,,2019-10-03,1

@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Edit' if task else 'New' }} Task{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold mb-0">
+    <i class="bi bi-{{ 'pencil' if task else 'plus-circle' }} me-2 text-primary"></i>
+    {{ 'Edit' if task else 'New' }} Task
+  </h2>
+  <a href="{{ url_for('tasks.manage') }}" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-arrow-left me-1"></i>Back
+  </a>
+</div>
+
+<div class="card border-0 shadow-sm" style="max-width:540px">
+  <div class="card-body">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Task Title <span class="text-danger">*</span></label>
+        <input type="text" name="title" class="form-control" required
+               value="{{ task.title if task else '' }}" placeholder="e.g. Sweep laser cutting area">
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Description</label>
+        <textarea name="description" class="form-control" rows="2"
+                  placeholder="Detailed instructions…">{{ task.description if task else '' }}</textarea>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Area</label>
+          <input type="text" name="area" class="form-control"
+                 value="{{ task.area if task else '' }}" placeholder="Laser room, 3D print area…">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Order (for sorting)</label>
+          <input type="number" name="order_index" class="form-control" value="{{ task.order_index if task else 0 }}" min="0">
+        </div>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Frequency</label>
+          <select name="frequency" id="freq_sel" class="form-select" onchange="updateFreqFields(this)">
+            {% for f in ['daily','weekly','monthly'] %}
+            <option value="{{ f }}" {% if task and task.frequency == f %}selected{% elif not task and f == 'daily' %}selected{% endif %}>{{ f|title }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4" id="dow_field" style="display:none">
+          <label class="form-label fw-semibold">Day of Week</label>
+          <select name="day_of_week" class="form-select">
+            {% for d in weekdays %}
+            {% set i = loop.index0 %}
+            <option value="{{ i }}" {% if task and task.day_of_week == i %}selected{% endif %}>{{ d }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4" id="dom_field" style="display:none">
+          <label class="form-label fw-semibold">Day of Month</label>
+          <input type="number" name="day_of_month" class="form-control" min="1" max="28"
+                 value="{{ task.day_of_month if task and task.day_of_month else 1 }}">
+        </div>
+      </div>
+      <hr>
+      <div class="d-flex gap-2 justify-content-end">
+        <a href="{{ url_for('tasks.manage') }}" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-check-lg me-1"></i>Save Task
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function updateFreqFields(sel) {
+  const v = sel.value;
+  document.getElementById('dow_field').style.display = v === 'weekly' ? '' : 'none';
+  document.getElementById('dom_field').style.display = v === 'monthly' ? '' : 'none';
+}
+window.addEventListener('DOMContentLoaded', () => {
+  const sel = document.getElementById('freq_sel');
+  if (sel) updateFreqFields(sel);
+});
+</script>
+{% endblock %}
